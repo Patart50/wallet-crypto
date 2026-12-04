@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/).
 
+## 1.0.3
+
+### Corrigé
+- Le tableau de bord plantait (« 'int' object has no attribute 'is_infinite' ») dès qu'un poste valait exactement 0, par exemple sans liquidités en trading manuel : un `Decimal(0)` est « faux » en Python et était remplacé par l'entier `0`. Même défaut dans le total des PnL latents de Trades. La mise en forme des montants accepte désormais aussi un entier.
+
 ## 1.0.2
 
 ### Sécurité

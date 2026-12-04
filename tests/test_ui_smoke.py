@@ -28,13 +28,22 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
-def start(tmp_path, *args, env_extra=None):
+def start(tmp_path, *args, env_extra=None, demo=True):
     port = free_port()
     env = {**os.environ, "WALLET_CRYPTO_DATA": str(tmp_path / "data"), **(env_extra or {})}
     env.pop("ALCHEMY_API_KEY", None)
     env.pop("PYTEST_CURRENT_TEST", None)  # sinon NiceGUI se croit dans ses propres tests
     proc = subprocess.Popen(
-        [sys.executable, "-m", "wallet_crypto", "serve", "--demo", "--port", str(port), *args],
+        [
+            sys.executable,
+            "-m",
+            "wallet_crypto",
+            "serve",
+            *(["--demo"] if demo else []),
+            "--port",
+            str(port),
+            *args,
+        ],
         cwd=tmp_path,
         env=env,
         stdout=subprocess.PIPE,
@@ -127,5 +136,24 @@ def test_foreign_host_allowed_with_password(tmp_path):
     try:
         r = requests.get(base + "/", headers={"Host": "wallet.lan"}, timeout=30, allow_redirects=False)
         assert r.status_code == 303  # vers la connexion
+    finally:
+        stop(proc)
+
+
+def test_pages_with_zero_postes(tmp_path):
+    # Retour d'Arnaud (4 déc. 2026) : un poste à exactement 0 faisait planter le tableau de bord
+    # (« 'int' object has no attribute 'is_infinite' »). Base réelle, un wallet sans solde.
+    from wallet_crypto.db import Database, store
+
+    db = Database(tmp_path / "data" / "wallet-crypto.db")
+    db.init()
+    with db.session() as s:
+        store.add_wallet(s, "BTC", "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh", "Test")
+    db.engine.dispose()
+    proc, base = start(tmp_path, demo=False, env_extra={"WALLET_CRYPTO_SYNC_HOURS": "1000"})
+    try:
+        for path in ("/", "/trades", "/hold", "/staking"):
+            r = requests.get(base + path, timeout=30)
+            assert r.status_code == 200, path
     finally:
         stop(proc)

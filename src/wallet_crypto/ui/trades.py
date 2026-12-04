@@ -277,7 +277,7 @@ def _open_positions(positions: list[dict], m: Money) -> None:
     """Positions ouvertes en tête de page (déplacées de l'onglet Wallets)."""
     if not positions:
         return
-    upnl = sum((p["upnl"] or 0 for p in positions), 0)
+    upnl = sum((p["upnl"] or Decimal(0) for p in positions), Decimal(0))
     with ui.column().classes("wc-card w-full gap-2"):
         with ui.row().classes("w-full items-center justify-between"):
             ui.label(f"Positions ouvertes ({len(positions)})").classes("wc-section-title")

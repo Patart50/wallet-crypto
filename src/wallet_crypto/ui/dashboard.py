@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 from nicegui import run, ui
 
 from .. import fmt, services
@@ -23,6 +25,8 @@ from .components import (
 )
 from .context import ctx
 from .theme import POSTE_ORDER, poste_color
+
+ZERO = Decimal(0)
 
 
 def _compute_gains(key: str, start_ms: int, demo: bool) -> dict:
@@ -82,8 +86,8 @@ def render(go_to) -> None:
             with ui.column().classes("items-end gap-0"):
                 ui.label(f"Synchronisé {ago(dv.last_sync_ms)}").classes("wc-muted text-sm")
                 ui.label(f"{dv.n_wallets} wallet(s) suivi(s)").classes("wc-muted text-sm")
-        parts = [(k, dv.postes.get(k) or 0) for k in POSTE_ORDER]
-        total = sum((v for _, v in parts), 0) or 1
+        parts = [(k, dv.postes.get(k) or ZERO) for k in POSTE_ORDER]  # Decimal(0) est « faux »
+        total = sum((v for _, v in parts), ZERO) or Decimal(1)
         segs = "".join(
             f'<span style="flex:{float(v / total):.6f} 1 0;background:{poste_color(th, k)}" title="{POSTE_LABELS[k]}"></span>'
             for k, v in parts
@@ -226,7 +230,7 @@ def _patrimoine_table(points, m: Money) -> None:
                 _cell("td", when(t))
                 for k in POSTE_ORDER:
                     _cell("td", m(p.get(k)), "r")
-                _cell("td", m(sum((p.get(k) or 0 for k in POSTE_ORDER), 0)), "r")
+                _cell("td", m(sum((p.get(k) or ZERO for k in POSTE_ORDER), ZERO)), "r")
 
 
 def _cell(tag: str, text: str, cls: str = "") -> None:

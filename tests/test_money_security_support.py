@@ -129,3 +129,13 @@ def test_addresses_match_commun_crypto():
     assert sorted(ts_addresses) == sorted(a.address for a in DONATION_ADDRESSES)
     for a in DONATION_ADDRESSES:
         assert f"qr: '{a.qr}'" in ts
+
+
+def test_fmt_accepts_plain_zero():
+    from decimal import Decimal
+
+    from wallet_crypto import fmt
+
+    assert fmt.money(0) == fmt.money(Decimal(0)) == "0,00 $"
+    assert fmt.pct(0) == "0,00 %"
+    assert fmt.number(1.5) == "1,50"
