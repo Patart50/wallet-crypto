@@ -1,4 +1,4 @@
-# Passation — wallet-crypto (14 octobre 2026)
+# Passation — wallet-crypto (4 décembre 2026)
 
 À lire après `claude/PROGRAMME.md`. Compléter avec `claude/wallet-crypto/SPEC.md` et `DECISIONS.md` (aussi dans `docs/` du dépôt).
 
