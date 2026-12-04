@@ -10,6 +10,8 @@ NBSP = " "  # espace fine insécable, séparateur de milliers
 def number(d: Decimal | None, places: int = 2, signed: bool = False) -> str:
     if d is None:
         return "—"
+    if not isinstance(d, Decimal):  # garde-fou : un 0 entier ne doit jamais faire planter une page
+        d = Decimal(str(d))
     if d.is_infinite():
         return "∞"
     q = d.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP) if places >= 0 else d
