@@ -16,7 +16,7 @@ jobs:
         python: ["3.11", "3.13"]
     env:
       # Tag de commun-crypto dont les adresses de don sont comparées à support.py (wallet D-012)
-      COMMUN_CRYPTO_TAG: v1.2.0
+      COMMUN_CRYPTO_TAG: v1.3.1
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6

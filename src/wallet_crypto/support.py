@@ -34,7 +34,7 @@ DONATION_ADDRESSES: tuple[DonationAddress, ...] = (
         label="Bitcoin",
         networks="Réseau Bitcoin uniquement (BTC)",
         address="bc1qd5j0yrrxp6wrk5ds0xne97hdrz5fvxjl8q22p4",
-        qr="bitcoin:bc1qd5j0yrrxp6wrk5ds0xne97hdrz5fvxjl8q22p4",
+        qr="bc1qd5j0yrrxp6wrk5ds0xne97hdrz5fvxjl8q22p4",
         warning="N’envoyez pas de BTC via Lightning ni de BTC « wrappés » sur un autre réseau.",
     ),
     DonationAddress(
