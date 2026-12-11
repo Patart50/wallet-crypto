@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/).
 
+## 1.0.4
+
+### Corrigé
+- QR code de don Bitcoin (page À propos) : il contient l'adresse seule au lieu de l'URI `bitcoin:…`, que des wallets lisaient puis refusaient (D-042). Données comparées en CI à commun-crypto `v1.3.1`.
+
 ## 1.0.3
 
 ### Corrigé

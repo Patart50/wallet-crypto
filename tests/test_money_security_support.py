@@ -108,7 +108,8 @@ def test_donation_checksums():
     btc = next(a for a in DONATION_ADDRESSES if a.id == "btc")
     evm = next(a for a in DONATION_ADDRESSES if a.id == "evm")
     assert is_valid_bech32(btc.address) and bech32_valid(btc.address)
-    assert btc.qr == f"bitcoin:{btc.address}"
+    # Un URI « bitcoin:… » est lu puis refusé par des wallets : l'adresse seule (wallet D-042, commun D-012).
+    assert btc.qr == btc.address
     assert is_valid_evm_address(evm.address)
     assert evm.qr == evm.address
 
